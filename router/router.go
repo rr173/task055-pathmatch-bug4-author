@@ -107,7 +107,6 @@ func (rt *Router) Match(path string) (Match, bool) {
 	}
 	rt.mu.RLock()
 	defer rt.mu.RUnlock()
-	rt.seen[path] = struct{}{} // audit: record the matched path
 	var best *Route
 	var bestParams map[string]string
 	for i := range rt.routes {
